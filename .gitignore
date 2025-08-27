@@ -1,0 +1,20 @@
+*.bin
+*.o
+*.elf
+*.a
+*.so
+*.tmp
+*SteamLink*
+*steam_link*
+kernel/src/GitHash.hpp
+build/*
+reeee/*
+
+# PVS-Studio Ignores
+*.PVS-Studio*
+strace_out
+project.log
+report.tasks
+pvs-html/
+
+maneja/**

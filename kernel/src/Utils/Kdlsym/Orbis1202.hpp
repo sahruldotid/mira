@@ -1,0 +1,259 @@
+#pragma once
+#include <Boot/Config.hpp>
+
+#if MIRA_PLATFORM == MIRA_PLATFORM_ORBIS_BSD_1202
+/*
+    These are the required functions in order for the Oni Framework to operate properly
+    These are all offsets into the base of the kernel. They expect all standard FreeBSD 9 prototypes
+
+    The reason we do not hardcode offsets here, is due to the different platforms that are supported, and
+    for the platforms that do enable kernel ASLR (Address Space Layout Randomization?)
+*/
+
+#define kdlsym_addr__mtx_lock_flags 0xFFFFFFFFDB27C2C0-0xFFFFFFFFDAF04000
+#define kdlsym_addr__mtx_lock_sleep 0xFFFFFFFFDB27C350-0xFFFFFFFFDAF04000
+#define kdlsym_addr__mtx_lock_spin_flags 0xFFFFFFFFDB27C6D0-0xFFFFFFFFDAF04000
+#define kdlsym_addr__mtx_unlock_flags 0xFFFFFFFFDB27C570-0xFFFFFFFFDAF04000
+#define kdlsym_addr__mtx_unlock_sleep 0xFFFFFFFFDB27C670-0xFFFFFFFFDAF04000
+#define kdlsym_addr__mtx_unlock_spin_flags 0xFFFFFFFFDB27C870-0xFFFFFFFFDAF04000
+#define kdlsym_addr__sceSblAuthMgrGetSelfInfo 0xFFFFFFFFDB540FB0-0xFFFFFFFFDAF04000
+#define kdlsym_addr__sceSblAuthMgrSmStart 0xFFFFFFFFDB541B40-0xFFFFFFFFDAF04000
+#define kdlsym_addr__sx_init_flags 0xFFFFFFFFDAFA75C0-0xFFFFFFFFDAF04000
+#define kdlsym_addr__sx_slock 0xFFFFFFFFDAFA73D0-0xFFFFFFFFDAF04000
+#define kdlsym_addr__sx_sunlock 0xFFFFFFFFDAFA7950-0xFFFFFFFFDAF04000
+#define kdlsym_addr__sx_xlock 0xFFFFFFFFDAFA7840-0xFFFFFFFFDAF04000
+#define kdlsym_addr__sx_xunlock 0xFFFFFFFFDAFA7A00-0xFFFFFFFFDAF04000
+#define kdlsym_addr__thread_lock_flags 0xFFFFFFFFDB27C9E0-0xFFFFFFFFDAF04000
+#define kdlsym_addr__vm_map_lock_read 0xFFFFFFFFDB1FB0B0-0xFFFFFFFFDAF04000
+#define kdlsym_addr__vm_map_unlock_read 0xFFFFFFFFDB1FB100-0xFFFFFFFFDAF04000
+#define kdlsym_addr_AesCbcCfb128Decrypt 0xFFFFFFFFDB245060-0xFFFFFFFFDAF04000
+#define kdlsym_addr_AesCbcCfb128Encrypt 0xFFFFFFFFDB244E30-0xFFFFFFFFDAF04000
+#define kdlsym_addr_allproc 0xFFFFFFFFDCA2C538-0xFFFFFFFFDAF04000
+#define kdlsym_addr_allproc_lock 0xFFFFFFFFDCA2C4D8-0xFFFFFFFFDAF04000
+#define kdlsym_addr_avcontrol_sleep 0xFFFFFFFFDB5EFCC0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_cloneuio 0xFFFFFFFFDB270C80-0xFFFFFFFFDAF04000
+#define kdlsym_addr_console_cdev 0xFFFFFFFFDD1D5F30-0xFFFFFFFFDAF04000
+#define kdlsym_addr_console_write 0xFFFFFFFFDB373990-0xFFFFFFFFDAF04000
+#define kdlsym_addr_contigfree 0xFFFFFFFFDB151700-0xFFFFFFFFDAF04000
+#define kdlsym_addr_contigmalloc 0xFFFFFFFFDB151360-0xFFFFFFFFDAF04000
+#define kdlsym_addr_copyin 0xFFFFFFFFDB1C167-0xFFFFFFFFDAF04000
+#define kdlsym_addr_copyinstr 0xFFFFFFFFDB1C1B20-0xFFFFFFFFDAF04000
+#define kdlsym_addr_copyout 0xFFFFFFFFDB1C1580-0xFFFFFFFFDAF04000
+#define kdlsym_addr_critical_enter 0xFFFFFFFFDB268830-0xFFFFFFFFDAF04000
+#define kdlsym_addr_critical_exit 0xFFFFFFFFDB268850-0xFFFFFFFFDAF04000
+#define kdlsym_addr_deci_tty_write 0xFFFFFFFFDB3904E0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_destroy_dev 0xFFFFFFFFDB28EE30-0xFFFFFFFFDAF04000
+#define kdlsym_addr_dmem_start_app_process 0xFFFFFFFFDB181550-0xFFFFFFFFDAF04000
+#define kdlsym_addr_dynlib_do_dlsym 0xFFFFFFFFDB2BEF00 - 0xFFFFFFFFDAF04000 // obj_get_str
+#define kdlsym_addr_dynlib_find_obj_by_handle 0xFFFFFFFFDB2C0080-0xFFFFFFFFDAF04000
+#define kdlsym_addr_eventhandler_deregister 0xFFFFFFFFDB1284A0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_eventhandler_find_list 0xFFFFFFFFDB128690 -0xFFFFFFFFDAF04000
+#define kdlsym_addr_eventhandler_register 0xFFFFFFFFDB128110 - 0xFFFFFFFFDAF04000 // adasuspend
+#define kdlsym_addr_exec_new_vmspace 0xFFFFFFFFDB146000-0xFFFFFFFFDAF04000
+#define kdlsym_addr_faultin 0xFFFFFFFFDAF41480-0xFFFFFFFFDAF04000
+#define kdlsym_addr_fget_unlocked 0xFFFFFFFFDAFC96B0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_fpu_kern_ctx 0xFFFFFFFFDD5582C0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_fpu_kern_enter 0xFFFFFFFFDB0E3FE0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_fpu_kern_leave 0xFFFFFFFFDB0E40A0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_free 0xFFFFFFFFDAF0D6E0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_gdt 0xFFFFFFFFDC9454F0 - 0xFFFFFFFFDAF04000 // sus
+#define kdlsym_addr_gpu_va_page_list 0xFFFFFFFFDD54B350-0xFFFFFFFFDAF04000
+#define kdlsym_addr_icc_nvs_read 0xFFFFFFFFDAFA9BD0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_kern_close 0xFFFFFFFFDAFC7000-0xFFFFFFFFDAF04000
+#define kdlsym_addr_kern_ioctl 0xFFFFFFFFDB10F080-0xFFFFFFFFDAF04000
+#define kdlsym_addr_kern_mkdirat 0xFFFFFFFFDB24C710-0xFFFFFFFFDAF04000
+#define kdlsym_addr_kern_open 0xFFFFFFFFDB247570-0xFFFFFFFFDAF04000
+#define kdlsym_addr_kern_openat 0xFFFFFFFFDB2475D0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_kern_readv 0xFFFFFFFFDB10E950-0xFFFFFFFFDAF04000
+#define kdlsym_addr_kern_reboot 0xFFFFFFFFDB2A5D70-0xFFFFFFFFDAF04000
+#define kdlsym_addr_kern_sysents 0xFFFFFFFFDC006B70 - 0xFFFFFFFFDAF04000 // sv_table
+#define kdlsym_addr_kern_thr_create 0xFFFFFFFFDAF506C0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_kernel_map 0xFFFFFFFFDD1D5D50-0xFFFFFFFFDAF04000
+#define kdlsym_addr_kernel_mount 0xFFFFFFFFDB0583D0 - 0xFFFFFFFFDAF04000 // not zero
+#define kdlsym_addr_killproc 0xFFFFFFFFDB0C3ED0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_kmem_alloc 0xFFFFFFFFDB3699E0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_kmem_free 0xFFFFFFFFDB369BB0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_kproc_create 0xFFFFFFFFDB0D7870-0xFFFFFFFFDAF04000
+#define kdlsym_addr_kproc_exit 0xFFFFFFFFDB0D7AE0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_kthread_add 0xFFFFFFFFDB0D7DD0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_kthread_exit 0xFFFFFFFFDB0D80C0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_M_IOV 0xFFFFFFFFDC94E230-0xFFFFFFFFDAF04000
+#define kdlsym_addr_M_LINKER 0xFFFFFFFFDC953CC0-0xFFFFFFFFDAF04000
+// check dq unk etc === data
+#define kdlsym_addr_M_MOUNT 0xFFFFFFFFDC944250 - 0xFFFFFFFFDAF04000 // ATA:FFFFFFFFDC944250 M_MOUNT_0       dq offset M_MOUNT-0xFFFFFFFFDAF04000
+#define kdlsym_addr_M_TEMP 0xFFFFFFFFDC424D00-0xFFFFFFFFDAF04000
+/// end data
+#define kdlsym_addr_make_dev_p 0xFFFFFFFFDB28E910-0xFFFFFFFFDAF04000
+#define kdlsym_addr_malloc 0xFFFFFFFFDAF0D520-0xFFFFFFFFDAF04000
+#define kdlsym_addr_memcmp 0xFFFFFFFFDB2982A0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_memcpy 0xFFFFFFFFDB1C1480-0xFFFFFFFFDAF04000
+#define kdlsym_addr_memmove 0xFFFFFFFFDB1BBA70-0xFFFFFFFFDAF04000
+#define kdlsym_addr_memset 0xFFFFFFFFDB0FE140-0xFFFFFFFFDAF04000
+#define kdlsym_addr_mini_syscore_self_binary 0xFFFFFFFFDC4416C8 - 0xFFFFFFFFDAF04000 // #elf-0xFFFFFFFFDAF04000
+#define kdlsym_addr_mount_arg 0xFFFFFFFFDB058140-0xFFFFFFFFDAF04000
+#define kdlsym_addr_mount_argb 0xFFFFFFFFDB0578E0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_mount_argf 0xFFFFFFFFDB058230-0xFFFFFFFFDAF04000
+#define kdlsym_addr_mtx_destroy 0xFFFFFFFFDB27CDA0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_mtx_init 0xFFFFFFFFDB27CD30-0xFFFFFFFFDAF04000
+#define kdlsym_addr_mtx_lock_sleep 0xFFFFFFFFDB27C350-0xFFFFFFFFDAF04000
+#define kdlsym_addr_mtx_unlock_sleep 0xFFFFFFFFDB27C670-0xFFFFFFFFDAF04000
+#define kdlsym_addr_name_to_nids 0xFFFFFFFFDB2BF1E0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_pause 0xFFFFFFFFDB044250-0xFFFFFFFFDAF04000
+#define kdlsym_addr_pfind 0xFFFFFFFFDAF12A40-0xFFFFFFFFDAF04000
+#define kdlsym_addr_pmap_activate 0xFFFFFFFFDAF66C40-0xFFFFFFFFDAF04000
+#define kdlsym_addr_printf 0xFFFFFFFFDB1E43E0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_prison0 0xFFFFFFFFDC023A18 - 0xFFFFFFFFDAF04000 // sus //data-0xFFFFFFFFDAF04000
+#define kdlsym_addr_proc0 0xFFFFFFFFDCA2E308-0xFFFFFFFFDAF04000
+#define kdlsym_addr_proc_reparent 0xFFFFFFFFDB109AE0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_proc_rwmem 0xFFFFFFFFDB269FA0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_realloc 0xFFFFFFFFDAF0D7E0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_rootvnode 0xFFFFFFFFDD03AE90 - 0xFFFFFFFFDAF04000 // data-0xFFFFFFFFDAF04000
+#define kdlsym_addr_RsaesPkcs1v15Dec2048CRT 0xFFFFFFFFDB11FC00 - 0xFFFFFFFFDAF04000 // error parsing func in ida-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sbl_eap_internal_partition_key 0xFFFFFFFFDD5C8CF0 - 0xFFFFFFFFDAF04000 // data-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sbl_keymgr_buf_gva 0xFFFFFFFFDD570808 - 0xFFFFFFFFDAF04000             // data-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sbl_keymgr_buf_va 0xFFFFFFFFDD570000 - 0xFFFFFFFFDAF04000              // data-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sbl_keymgr_key_rbtree 0xFFFFFFFFDD56C050-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sbl_keymgr_key_slots 0xFFFFFFFFDD56C040-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sbl_pfs_sx 0xFFFFFFFFDD560080-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sbl_drv_msg_mtx 0xFFFFFFFFDD54B358-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sceSblACMgrGetPathId 0xFFFFFFFFDB2B6D80 - 0xFFFFFFFFDAF04000 // funct-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sceSblAuthMgrIsLoadable2 0xFFFFFFFFDB540770-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sceSblAuthMgrSmVerifyHeader 0xFFFFFFFFDB5438C0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sceSblAuthMgrVerifyHeader 0xFFFFFFFFDB5407D0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sceSblDriverSendMsg 0xFFFFFFFFDB51FFA0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sceSblGetEAPInternalPartitionKey 0xFFFFFFFFDB5241B0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sceSblKeymgrClearKey 0xFFFFFFFFDB52F370-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sceSblKeymgrSetKeyForPfs 0xFFFFFFFFDB52F030-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sceSblKeymgrSetKeyStorage 0xFFFFFFFFDB528740-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sceSblKeymgrSmCallfunc 0xFFFFFFFFDB52EC00-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sceSblPfsSetKeys 0xFFFFFFFFDB52A6E0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sceSblRngGetRandomNumber 0xFFFFFFFFDB54C7F0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sceSblServiceMailbox 0xFFFFFFFFDB533960-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sched_prio 0xFFFFFFFFDB1340C0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_self_orbis_sysvec 0xFFFFFFFFDC980FE8-0xFFFFFFFFDAF04000
+#define kdlsym_addr_Sha256Hmac 0xFFFFFFFFDB0FCD40-0xFFFFFFFFDAF04000
+#define kdlsym_addr_snprintf 0xFFFFFFFFDB1E46E0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_spinlock_exit 0xFFFFFFFFDB072040-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sprintf 0xFFFFFFFFDB1E4620-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sscanf 0xFFFFFFFFDB342110-0xFFFFFFFFDAF04000
+#define kdlsym_addr_strcmp 0xFFFFFFFFDAFB6940-0xFFFFFFFFDAF04000
+#define kdlsym_addr_strdup 0xFFFFFFFFDB30B7F0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_strlen 0xFFFFFFFFDB26EB30-0xFFFFFFFFDAF04000
+#define kdlsym_addr_strncmp 0xFFFFFFFFDB2CA310-0xFFFFFFFFDAF04000
+#define kdlsym_addr_strstr 0xFFFFFFFFDB120C50-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_accept 0xFFFFFFFFDB0697E0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_bind 0xFFFFFFFFDB068E70-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_close 0xFFFFFFFFDAFC6FF0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_dup2 0xFFFFFFFFDAFC51F0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_fstat 0xFFFFFFFFDAFC7570-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_getdents 0xFFFFFFFFDB24CED0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_kill 0xFFFFFFFFDB0C17A0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_listen 0xFFFFFFFFDB0690B0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_lseek 0xFFFFFFFFDB2495A0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_mkdir 0xFFFFFFFFDB24C690-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_mlock 0xFFFFFFFFDB0FF320-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_mlockall 0xFFFFFFFFDB0FF3D0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_mmap 0xFFFFFFFFDB0FE340-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_munmap 0xFFFFFFFFDB0FEA50-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_nmount 0xFFFFFFFFDB054DE0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_open 0xFFFFFFFFDB247550-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_ptrace 0xFFFFFFFFDB26A640-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_read 0xFFFFFFFFDB10E1C0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_recvfrom 0xFFFFFFFFDB06AA80-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_rmdir 0xFFFFFFFFDB24CA10-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_sendto 0xFFFFFFFFDB06A360-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_setuid 0xFFFFFFFFDB2953C0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_shutdown 0xFFFFFFFFDB06ACD0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_socket 0xFFFFFFFFDB068440-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_stat 0xFFFFFFFFDB249B80-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_unlink 0xFFFFFFFFDB248F60-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_unmount 0xFFFFFFFFDB056710-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_wait4 0xFFFFFFFFDB109C20-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_write 0xFFFFFFFFDB10E6D0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_trap_fatal 0xFFFFFFFFDB04EA50-0xFFFFFFFFDAF04000
+#define kdlsym_addr_utilUSleep 0xFFFFFFFFDB55E830-0xFFFFFFFFDAF04000
+#define kdlsym_addr_vm_fault_disable_pagefaults 0xFFFFFFFFDB0EA420-0xFFFFFFFFDAF04000
+#define kdlsym_addr_vm_fault_enable_pagefaults 0xFFFFFFFFDB0EA450-0xFFFFFFFFDAF04000
+#define kdlsym_addr_vm_map_lookup_entry 0xFFFFFFFFDB1FB6F0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_vmspace_acquire_ref 0xFFFFFFFFDB1FAF20-0xFFFFFFFFDAF04000
+#define kdlsym_addr_vmspace_alloc 0xFFFFFFFFDB1FAA90-0xFFFFFFFFDAF04000
+#define kdlsym_addr_vmspace_free 0xFFFFFFFFDB1FAD50-0xFFFFFFFFDAF04000
+#define kdlsym_addr_vn_fullpath 0xFFFFFFFFDB20CC70-0xFFFFFFFFDAF04000
+#define kdlsym_addr_vsnprintf 0xFFFFFFFFDB1E4780-0xFFFFFFFFDAF04000
+#define kdlsym_addr_wakeup 0xFFFFFFFFDB044270-0xFFFFFFFFDAF04000
+#define kdlsym_addr_Xfast_syscall 0xFFFFFFFFDAF041C0-0xFFFFFFFFDAF04000
+
+// PS4GDB
+#define kdlsym_addr_bzero 0xFFFFFFFFDB1C13C0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_getpid 0xFFFFFFFFDB294B10-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sys_sysctl 0xFFFFFFFFDB2FEC80-0xFFFFFFFFDAF04000
+
+// Kernel Hooks
+#define kdlsym_addr_printf_hook 0xFFFFFFFFDC982DA8-0xFFFFFFFFDAF04000
+
+// FakeSelf Hooks
+#define kdlsym_addr_sceSblAuthMgrIsLoadable__sceSblACMgrGetPathId_hook 0xFFFFFFFFDB545F8C-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sceSblAuthMgrIsLoadable2_hook 0x6420de
+#define kdlsym_addr_sceSblAuthMgrSmLoadSelfBlock__sceSblServiceMailbox_hook 0xFFFFFFFFDB544BC8-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sceSblAuthMgrSmLoadSelfSegment__sceSblServiceMailbox_hook 0xFFFFFFFDB543F8D-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sceSblAuthMgrVerifyHeader_hookA 0xFFFFFFFFDB546876-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sceSblAuthMgrVerifyHeader_hookB 0xFFFFFFFFDB547559-0xFFFFFFFFDAF04000
+
+// FakePkg Hooks
+#define kdlsym_addr_sceSblKeymgrSetKeyStorage__sceSblDriverSendMsg_hook 0xFFFFFFFFDB5287E5-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sceSblKeymgrInvalidateKey__sx_xlock_hook 0xFFFFFFFFDB5301ED-0xFFFFFFFFDAF04000
+#define kdlsym_addr_npdrm_decrypt_isolated_rif__sceSblKeymgrSmCallfunc_hook 0xFFFFFFFFDB5504E0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_npdrm_decrypt_rif_new__sceSblKeymgrSmCallfunc_hook 0x64d2ae
+#define kdlsym_addr_mountpfs__sceSblPfsSetKeys_hookA 0xFFFFFFFFDB5A6D99-0xFFFFFFFFDAF04000
+#define kdlsym_addr_mountpfs__sceSblPfsSetKeys_hookB 0xFFFFFFFFDB5A6FCA-0xFFFFFFFFDAF04000
+
+// sceRegMgr
+#define kdlsym_addr_sceRegMgrGetInt 0xFFFFFFFFDB3ED6E0-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sceRegMgrSetInt 0xFFFFFFFFDB3EC410-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sceRegMgrGetBin 0xFFFFFFFFDB3EDE00-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sceRegMgrSetBin 0xFFFFFFFFDB3EDD50-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sceRegMgrGetStr 0xFFFFFFFFDB3EDC80-0xFFFFFFFFDAF04000
+#define kdlsym_addr_sceRegMgrSetStr 0xFFFFFFFFDB3F96C1 - 0xFFFFFFFFDAF04000 // its on call not on function
+
+// SceShellCore patches - call sceKernelIsGenuineCEX
+#define ssc_sceKernelIsGenuineCEX_patchA 0x0016F5A4
+#define ssc_sceKernelIsGenuineCEX_patchB 0x00873754
+#define ssc_sceKernelIsGenuineCEX_patchC 0x008C3A52
+#define ssc_sceKernelIsGenuineCEX_patchD 0x00A27304
+
+// SceShellCore patches - call nidf_libSceDipsw
+#define ssc_nidf_libSceDipsw_patchA 0x0016F5D2
+#define ssc_nidf_libSceDipsw_patchB 0x0024E14C
+#define ssc_nidf_libSceDipsw_patchC 0x00873782
+#define ssc_nidf_libSceDipsw_patchD 0x00A27332
+
+#define ssc_enable_fakepkg_patch 0x003DE23F
+
+// SceShellCore patches - use free prefix instead fake
+#define ssc_fake_to_free_patch 0x00FCFDF9
+
+// SceShellCore patches - enable remote pkg installer
+#define ssc_enable_data_mount_patch 0x003233B0
+
+// SceShellCore patches - enable VR without spoof
+#define ssc_enable_vr_patch 0x00DAE610
+
+// SceShellCore patches - enable official external HDD support (Support added in 4.50
+#define ssc_external_hdd_pkg_installer_patch               0x00A10850
+#define ssc_external_hdd_version_patchA                    0x0061475D
+#define ssc_external_hdd_version_patchB                    0x001389A0 // 9.000 deadcode
+
+// libkernel_sys.sprx patches - debug patches
+//
+#define ssu_sceSblRcMgrIsAllowDebugMenuForSettings_patch 0x0001D100
+#define ssu_sceSblRcMgrIsStoreMode_patch 0x0001D460
+
+// SceShellUI - remote play related patching
+#define ssu_CreateUserForIDU_patch                         0xDEADC0DE
+#define ssu_remote_play_menu_patch                         0xDEADC0DE
+
+// SceRemotePlay - enabler patches
+#define srp_enabler_patchA                                 0xDEADC0DE
+#define srp_enabler_patchB                                 0xDEADC0DE
+
+#endif
